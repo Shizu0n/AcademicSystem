@@ -23,6 +23,6 @@ public class EnvironmentConfig {
     }
 
     public static String getDatabasePassword() {
-        return dotenv.get("DB_PASSWORD", "12345678");
+        return dotenv.get("DB_PASSWORD", "");
     }
 }

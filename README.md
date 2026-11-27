@@ -202,6 +202,7 @@ Como o projeto não usa build tool dedicada, os comandos principais são:
 - `javac -d bin -cp "lib/*" src/**/*.java src/*.java` para compilação.
 - `java -cp "bin;lib/*" Main` para execução no Windows.
 - `java -cp "bin:lib/*" Main` para execução em Linux/Mac.
+- `javac -d bin -cp "lib/*" src/**/*.java src/*.java test/util/*.java` e `java -cp "bin:lib/*" util.LogSanitizerTest` para rodar os testes de sanitização de log (Linux/Mac; no Windows use `;` no classpath).
 
 ## Variáveis de Ambiente
 
@@ -224,7 +225,9 @@ Fallback interno (caso `.env` não exista):
 - Uso de Prepared Statements nos repositórios (mitiga SQL Injection).
 - Exceções de domínio para falhas previsíveis de negócio.
 - Cache de integração com inicialização paralela (`CompletableFuture`) para reduzir tempo de carga.
-- Logs de operação para apoiar diagnóstico.
+- Logs de operação para apoiar diagnóstico, com sanitização (`LogSanitizer`): senhas e tokens em URLs JDBC/HTTP ou em pares `chave=valor`, tokens Bearer, e-mails e CPFs são mascarados antes de chegar ao console.
+- Sem senha padrão embutida no código: `DB_PASSWORD` vem só do `.env`.
+- Rate limiting e headers HTTP de segurança (helmet) não se aplicam: a aplicação é um cliente de console, não expõe servidor HTTP.
 
 ## Práticas de Engenharia
 

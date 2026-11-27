@@ -72,12 +72,12 @@ public class MatriculaRepositoryImpl implements IMatriculaRepository {
 
             int rowsAffected = stmt.executeUpdate();
             if (rowsAffected == 0) {
-                System.err.println("[MatriculaRepository] Matrícula não encontrada");
+                Logger.erro("[MatriculaRepository] Matrícula não encontrada");
             }
             return rowsAffected > 0;
 
         } catch (SQLException e) {
-            System.err.println("[MatriculaRepository] Erro ao remover: " + e.getMessage());
+            Logger.erro("[MatriculaRepository] Erro ao remover: " + e.getMessage());
             return false;
         }
     }

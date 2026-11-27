@@ -25,7 +25,6 @@ public class DatabaseConnection {
         } catch (SQLException e) {
             Logger.erro("[DatabaseConnection] Erro ao conectar ao banco de dados:");
             Logger.erro("URL: " + EnvironmentConfig.getDatabaseUrl());
-            Logger.erro("USER: " + EnvironmentConfig.getDatabaseUser());
             Logger.erro("Mensagem: " + e.getMessage());
         }
     }

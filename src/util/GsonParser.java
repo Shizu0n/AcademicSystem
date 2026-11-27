@@ -34,7 +34,7 @@ public class GsonParser {
         try {
             return gson.fromJson(json, classOfT);
         } catch (JsonSyntaxException e) {
-            System.err.println("[ERRO] Falha ao fazer parse de " + classOfT.getSimpleName() + ": " + e.getMessage());
+            Logger.erro("Falha ao fazer parse de " + classOfT.getSimpleName() + ": " + e.getMessage());
             return null;
         }
     }
@@ -49,7 +49,7 @@ public class GsonParser {
             List<T> result = gson.fromJson(json, listType);
             return result != null ? result : new ArrayList<>();
         } catch (JsonSyntaxException e) {
-            System.err.println("[ERRO] Falha ao fazer parse de lista de " + classOfT.getSimpleName() + ": " + e.getMessage());
+            Logger.erro("Falha ao fazer parse de lista de " + classOfT.getSimpleName() + ": " + e.getMessage());
             return new ArrayList<>();
         }
     }
